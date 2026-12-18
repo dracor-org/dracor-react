@@ -64,3 +64,4 @@ Tests use Vitest with Playwright browser testing. Storybook stories double as in
 ## Deferred for next major
 
 - Move `react-markdown` from `dependencies` to an optional peer (add back to `peerDependenciesMeta` with `"optional": true`). Kept as a runtime dep in 1.x to avoid a breaking change for consumers of `DocPage`/`AuthorInfo`; the per-component tree-shaking already prevents any bundle-size cost for other consumers, so the only benefit is ~1 MB less in `node_modules`. Bundle with the next major.
+- Remove the deprecated `plainVersion` prop from `ApiDoc`. It has been a no-op since Scalar started showing the API version verbatim (`@scalar/api-reference` 1.88); it is kept in `Props` in 1.x so existing callers still type-check.
