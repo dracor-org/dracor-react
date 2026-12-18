@@ -64,12 +64,7 @@ describe('ApiDoc', () => {
     expect(css).toContain('a[href^="https://scalar.com/"]');
   });
 
-  test('hides the version prefix on request only', async () => {
-    const { unmount } = renderWithProviders('/', <ApiDoc url="ecocor.yml" />);
-    expect(
-      (await screen.findByTestId('scalar-stub')).getAttribute('data-css') ?? ''
-    ).not.toContain('::first-letter');
-    unmount();
+  test('ignores the deprecated plainVersion prop', async () => {
     renderWithProviders(
       '/',
       <ApiDoc
@@ -81,7 +76,7 @@ describe('ApiDoc', () => {
     const css =
       (await screen.findByTestId('scalar-stub')).getAttribute('data-css') ?? '';
     expect(css).toContain('.mine {}');
-    expect(css).toContain('.badge:has(+ .badge)::first-letter');
+    expect(css).not.toContain('::first-letter');
   });
 
   describe('showSidebar', () => {
