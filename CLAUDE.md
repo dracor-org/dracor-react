@@ -61,6 +61,10 @@ SVG icons in `src/icons/` are auto-generated into React components via SVGR. Run
 
 Tests use Vitest with Playwright browser testing. Storybook stories double as interaction tests via `@storybook/addon-vitest`. Write stories first — they provide both documentation and test coverage.
 
+## Storybook upgrades
+
+- `@storybook/addon-vitest` is pinned to an exact version (no `^`) in `package.json`. This is not deliberate: `storybook upgrade` wrote it that way when it replaced `@storybook/experimental-addon-test` during the 9.0 migration (`cac10ce`), and later upgrades kept the form. Because of the pin, `pnpm update` leaves the addon behind the other Storybook packages. On the next Storybook upgrade, change it to a caret range matching its sibling packages.
+
 ## Deferred for next major
 
 - Move `react-markdown` from `dependencies` to an optional peer (add back to `peerDependenciesMeta` with `"optional": true`). Kept as a runtime dep in 1.x to avoid a breaking change for consumers of `DocPage`/`AuthorInfo`; the per-component tree-shaking already prevents any bundle-size cost for other consumers, so the only benefit is ~1 MB less in `node_modules`. Bundle with the next major.
